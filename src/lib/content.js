@@ -10,13 +10,13 @@ export const hero = {
   proof: {
     before: 'I build the core systems behind ',
     link: { label: 'Barfender', href: 'https://store.steampowered.com/app/4159680/Barfender/' },
-    after: ', which passed 4,000 wishlists in its first month.'
+    after: ', in Early Access since October 2026 and wishlisted 82,000+ times.'
   }
 };
 
 // Number and cause share a line, always. This is not a stat row.
 export const highScore = [
-  { figure: '4,000+', unit: 'wishlists', cause: 'first month', source: 'Barfender', now: true },
+  { figure: '82,000+', unit: 'wishlists', cause: 'on Steam', source: 'Barfender', now: true },
   { figure: '−80%', unit: '', cause: 'Unity build time', source: 'Panteon' },
   { figure: '+30%', unit: '', cause: 'revenue & retention', source: 'analytics SDK' },
   { figure: '2nd', unit: '/ 600', cause: 'MagaraJam#3', source: 'AT0S' }
