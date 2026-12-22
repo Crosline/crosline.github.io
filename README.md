@@ -34,8 +34,8 @@ the same commit:
 - [`index.html`](index.html) — the title, description and Open Graph tags.
 - [`scripts/og.html`](scripts/og.html) — the share card. Regenerate `public/og.png` afterwards.
 
-`public/images/` holds screenshots from the previous site. They are kept but deliberately unused;
-see `DESIGN.md` §11.8 for why.
+`public/images/` holds the project pictures, listed in `content.js`. A few files left over from the
+previous site are not used by any page.
 
 ## The share card
 

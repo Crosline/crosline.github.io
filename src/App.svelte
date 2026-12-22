@@ -10,38 +10,21 @@
     education,
     links
   } from './lib/content.js';
-
-  // The attract loop. `lit` is the index of the line currently playing across
-  // the flattened work list. -1 means "everything lit" — the composed static
-  // frame that ships when JS is off, motion is reduced, or a visitor engages.
-  const lines = work.flatMap((entry, e) => entry.bullets.map((_, b) => `${e}-${b}`));
-  const STEP = Math.round(45000 / lines.length);
-
-  let lit = $state(-1);
-  let engaged = $state(false);
-
-  function stop() {
-    engaged = true;
-    lit = -1;
-  }
-
-  $effect(() => {
-    if (engaged) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    lit = 0;
-    const id = setInterval(() => {
-      lit = lit + 1 >= lines.length ? -1 : lit + 1;
-      if (lit === -1) stop(); // one pass, then the page rests
-    }, STEP);
-    return () => clearInterval(id);
-  });
-
-  const isLit = (e, b) => lit === -1 || lines[lit] === `${e}-${b}`;
 </script>
 
-<svelte:window onscroll={stop} onwheel={stop} ontouchstart={stop} onkeydown={stop} />
+<a class="skip" href="#projects">Skip to projects</a>
 
-<a class="skip" href="#work">Skip to work</a>
+<nav class="bar" aria-label="Site">
+  <div class="shell">
+    <div class="bar-row">
+      <a class="wordmark" href="#top">İ. Çağkan Çağlayanel</a>
+      <a class="bar-link label" href="#projects">Projects</a>
+      <a class="bar-link label" href="#experience">Experience</a>
+      <a class="bar-link label" href="#contact">Contact</a>
+      <a class="bar-link label" href={links.resume}>Résumé</a>
+    </div>
+  </div>
+</nav>
 
 <!-- ------------------------------------------------------------- cabinet -->
 <header class="band ground-ink">
@@ -79,7 +62,7 @@
     </div>
 
     <p class="credit-row enter enter-3">
-      <a class="coin" href="#work" aria-label="1 Credit — start at Work">
+      <a class="coin" href="#projects" aria-label="1 Credit — start at Projects">
         <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
           <circle cx="10" cy="10" r="7.5" />
           <path d="M10 6.5v7" />
@@ -91,49 +74,34 @@
 </header>
 
 <main>
-  <!-- ----------------------------------------------------------- work -->
-  <section id="work" class="band ground-paper bezel">
+  <!-- ------------------------------------------------------- projects -->
+  <section id="projects" class="band ground-paper bezel">
     <div class="shell">
       <div class="col-main">
-        <h2 class="head head-on-paper">Work</h2>
+        <h2 class="head head-on-paper">Projects</h2>
       </div>
-      <div class="stack">
-        {#each work as entry, e}
-          <article class="entry">
-            <h3 class="entry-head">
-              <span class="entry-company">{entry.company}</span>
-              {#if entry.role}<span class="entry-role">{entry.role}</span>{/if}
-              <span class="entry-dates figure">{entry.dates}</span>
-              {#if entry.current}<span class="now">Now</span>{/if}
-            </h3>
-            {#if entry.scope}<p class="entry-scope">{entry.scope}</p>{/if}
-            <ul class="bullets">
-              {#each entry.bullets as bullet, b}
-                <li class="attract-row bullet" class:lit={isLit(e, b)}>{bullet}</li>
-              {/each}
-            </ul>
-          </article>
-        {/each}
-      </div>
-    </div>
-  </section>
-
-  <!-- ----------------------------------------------------------- live -->
-  <section class="band ground-ink bezel">
-    <div class="shell">
-      <div class="col-main">
-        <h2 class="head head-on-ink">Live</h2>
-      </div>
-      <div class="stack">
+      <div class="doors">
         {#each doors as door}
           <a class="door" href={door.href}>
+            <span class="door-shots">
+              {#each door.shots as shot}
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              {/each}
+            </span>
             <span class="door-top">
               <span class="door-title">{door.title}</span>
               <span class="label door-state">{door.state}</span>
             </span>
             <span class="door-blurb">{door.blurb}</span>
             <span class="door-go label">
-              Open
+              {door.go}
               <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 10h11" />
                 <path d="M10.5 5.5 15 10l-4.5 4.5" />
@@ -145,15 +113,26 @@
     </div>
   </section>
 
-  <!-- ---------------------------------------------------------- built -->
-  <section class="band ground-paper bezel">
+  <!-- -------------------------------------------------- more projects -->
+  <section class="band ground-ink bezel">
     <div class="shell">
       <div class="col-main">
-        <h2 class="head head-on-paper">Built</h2>
+        <h2 class="head head-on-ink">More projects</h2>
       </div>
-      <ul class="stack built">
+      <ul>
         {#each built as item}
-          <li class="built-row">
+          <li class="built-row" class:pictured={item.img}>
+            {#if item.img}
+              <img
+                class="built-img"
+                src={item.img}
+                alt=""
+                width="315"
+                height="250"
+                loading="lazy"
+                decoding="async"
+              />
+            {/if}
             <span class="built-title">
               {#if item.href}
                 <a class="link" href={item.href} rel="noopener">{item.title}</a>
@@ -168,10 +147,50 @@
       </ul>
     </div>
   </section>
+
+  <!-- ----------------------------------------------------- experience -->
+  <section id="experience" class="band ground-paper bezel">
+    <div class="shell">
+      <div class="col-main">
+        <h2 class="head head-on-paper">Experience</h2>
+      </div>
+      <div class="stack">
+        {#each work as entry}
+          <article class="entry">
+            <h3 class="entry-head">
+              <span class="entry-company">{entry.company}</span>
+              <span class="entry-role">{entry.role}</span>
+              <span class="entry-dates figure">{entry.dates}</span>
+              {#if entry.current}<span class="now">Now</span>{/if}
+            </h3>
+            <p class="entry-scope">{entry.scope}</p>
+            {#if entry.bullets}{@render bulletList(entry.bullets)}{/if}
+            {#if entry.more}
+              <details class="more">
+                <!-- {' '} because Svelte trims a leading space inside a tag. -->
+                <summary class="label"
+                  >More<span class="sr-only">{' '}about {entry.company}</span></summary
+                >
+                {@render bulletList(entry.more)}
+              </details>
+            {/if}
+          </article>
+        {/each}
+      </div>
+    </div>
+  </section>
 </main>
 
+{#snippet bulletList(items)}
+  <ul class="bullets">
+    {#each items as item}
+      <li class="bullet">{item}</li>
+    {/each}
+  </ul>
+{/snippet}
+
 <!-- -------------------------------------------------------------- footer -->
-<footer class="band ground-ink bezel">
+<footer id="contact" class="band ground-ink bezel">
   <div class="shell">
     <div class="col-main">
       <h2 class="head head-on-ink">Contact</h2>
@@ -232,8 +251,8 @@
   /* ------------------------------------------------------------ cabinet */
   header.band {
     padding-block: calc(var(--v-space) * 4);
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--bar-h));
+    min-height: calc(100dvh - var(--bar-h));
     display: grid;
     align-content: center;
   }
@@ -334,7 +353,103 @@
     flex: none;
   }
 
-  /* --------------------------------------------------------------- work */
+  /* ----------------------------------------------------------- projects */
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--v-space) * 2);
+  }
+  .door:first-child {
+    grid-column: 1 / -1;
+  }
+  .door-shots {
+    display: grid;
+    gap: calc(var(--v-space) * 0.5);
+    margin-bottom: var(--v-space);
+  }
+  .door:first-child .door-shots {
+    grid-template-columns: 2fr 1fr;
+  }
+  .door:first-child img:first-child {
+    grid-row: span 2;
+  }
+  /* The key art and the gameplay shots differ slightly in shape; cover crops
+     the few pixels that would leave their bottom edges uneven. */
+  .door-shots img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .door-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(var(--v-space) * 0.5);
+  }
+  .door-title {
+    font-family: var(--font-display);
+    font-size: var(--text-head);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .door-state {
+    background: var(--color-ink);
+    color: var(--color-amber);
+    padding: 0.2em 0.6em;
+    border-radius: var(--radius-control);
+  }
+  .door-blurb {
+    display: block;
+    max-width: 62ch;
+    margin-top: var(--v-space);
+    color: var(--color-ink-muted);
+  }
+  .door-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    margin-top: auto; /* keeps the two side-by-side doors level */
+    padding-top: var(--v-space);
+    color: var(--color-red-deep);
+  }
+
+  /* ------------------------------------------------------ more projects */
+  .built-row {
+    display: grid;
+    grid-template-columns: 160px minmax(12ch, 20ch) 1fr auto;
+    align-items: baseline;
+    gap: 0 calc(var(--v-space) * 0.75);
+    padding-block: calc(var(--v-space) * 0.75);
+    border-top: 1px solid var(--color-rule-ink);
+  }
+  .built-row:last-child {
+    border-bottom: 1px solid var(--color-rule-ink);
+  }
+  .pictured {
+    align-items: center;
+  }
+  /* Without a picture the title takes its column too, so the notes line up. */
+  .built-title {
+    grid-column: 1 / span 2;
+    font-weight: 700;
+  }
+  .pictured .built-title {
+    grid-column: 2;
+  }
+  .built-note {
+    color: var(--color-paper-muted);
+    font-size: var(--text-body);
+    max-width: 60ch;
+  }
+  .built-year {
+    font-size: var(--text-label);
+    letter-spacing: 0.04em;
+    color: var(--color-paper-muted);
+  }
+
+  /* --------------------------------------------------------- experience */
   .stack {
     display: flex;
     flex-direction: column;
@@ -380,85 +495,25 @@
     max-width: 68ch;
     padding-left: var(--v-space);
     padding-block: calc(var(--v-space) * 0.25);
-    border-left: 1px solid var(--color-rule-paper);
-    color: var(--color-ink-muted);
+    border-left: 1px solid var(--color-red-deep);
   }
-  .bullet.lit {
-    color: var(--color-ink);
-    border-left-color: var(--color-red-deep);
+  .more {
+    margin-top: calc(var(--v-space) * 0.5);
+  }
+  .more > summary {
+    width: fit-content;
+    padding-block: calc(var(--v-space) * 0.5);
+    color: var(--color-red-deep);
+    cursor: pointer;
   }
 
-  /* --------------------------------------------------------------- live */
+  /* ------------------------------------------------------------- footer */
   .section-note {
     max-width: 60ch;
     margin-top: var(--v-space);
     color: var(--color-paper-muted);
   }
 
-  .door-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: calc(var(--v-space) * 0.5);
-  }
-  .door-title {
-    font-family: var(--font-display);
-    font-size: var(--text-head);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-  }
-  .door-state {
-    background: var(--color-ink);
-    color: var(--color-amber);
-    padding: 0.2em 0.6em;
-    border-radius: var(--radius-control);
-  }
-  .door-blurb {
-    display: block;
-    max-width: 62ch;
-    margin-top: var(--v-space);
-    color: var(--color-ink-muted);
-  }
-  .door-go {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5ch;
-    margin-top: var(--v-space);
-    color: var(--color-red-deep);
-  }
-
-  /* -------------------------------------------------------------- built */
-  .built {
-    gap: 0;
-  }
-  .built-row {
-    display: grid;
-    grid-template-columns: minmax(12ch, 20ch) 1fr auto;
-    align-items: baseline;
-    gap: 0 calc(var(--v-space) * 0.75);
-    padding-block: calc(var(--v-space) * 0.75);
-    border-top: 1px solid var(--color-rule-paper);
-  }
-  .built-row:last-child {
-    border-bottom: 1px solid var(--color-rule-paper);
-  }
-  .built-title {
-    font-weight: 700;
-  }
-  .built-note {
-    color: var(--color-ink-muted);
-    font-size: var(--text-body);
-    max-width: 60ch;
-  }
-  .built-year {
-    font-size: var(--text-label);
-    letter-spacing: 0.04em;
-    color: var(--color-ink-muted);
-  }
-
-  /* ------------------------------------------------------------- footer */
   .skills {
     margin: 0;
     padding-top: calc(var(--v-space) * 0.5);
@@ -480,6 +535,9 @@
     header.band {
       min-height: 0;
     }
+    .doors {
+      grid-template-columns: 1fr;
+    }
     .entry-dates {
       margin-left: 0;
     }
@@ -489,6 +547,15 @@
       grid-template-columns: 1fr auto;
       grid-template-areas: 'title year' 'note note';
     }
+    .pictured {
+      grid-template-columns: min(160px, 40%) 1fr auto;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'img title year' 'img note note';
+      align-items: start;
+    }
+    .built-img {
+      grid-area: img;
+    }
     .built-title {
       grid-area: title;
     }
@@ -497,6 +564,17 @@
     }
     .built-year {
       grid-area: year;
+    }
+  }
+
+  /* A third of a phone is too small for a gameplay shot: key art on top, the
+     two shots under it. */
+  @media (width <= 736px) {
+    .door:first-child .door-shots {
+      grid-template-columns: 1fr 1fr;
+    }
+    .door:first-child img:first-child {
+      grid-area: auto / span 2;
     }
   }
 </style>
