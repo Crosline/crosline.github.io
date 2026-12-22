@@ -25,11 +25,17 @@ npm run preview    # serve dist/ exactly as Pages will
 
 ## Editing content
 
-Every fact on the page — roles, dates, figures, project links — lives in
-[`src/lib/content.js`](src/lib/content.js). Nothing is hardcoded in the markup. Change it there.
+Everything visible on the page — roles, dates, figures, project links — comes from
+[`src/lib/content.js`](src/lib/content.js). Change it there.
 
-`public/images/` holds screenshots from the previous site. They are kept but deliberately unused;
-see `DESIGN.md` §11.8 for why.
+The role and the headline figures are repeated in two places that file does not reach. Update them in
+the same commit:
+
+- [`index.html`](index.html) — the title, description and Open Graph tags.
+- [`scripts/og.html`](scripts/og.html) — the share card. Regenerate `public/og.png` afterwards.
+
+`public/images/` holds the project pictures, listed in `content.js`. A few files left over from the
+previous site are not used by any page.
 
 ## The share card
 
@@ -58,7 +64,7 @@ Two greps run as build steps and will **fail the deploy** rather than ship a bad
   first child of `<body>`. If a refactor strips it, nobody can audit what the page was supposed to
   be, so the build stops.
 - `grep -q 'AmberNet' dist/index.html` — proof the prerender step actually ran and put the work list
-  into the HTML.
+  into the HTML. If you reword that bullet, change the grep too.
 
 ## Design
 

@@ -87,6 +87,7 @@
     --offset-1: 3px 3px 0; /* silkscreen: second ink layer at rest */
     --offset-2: 6px 6px 0; /* hover: the layer separates */
     --gutter: clamp(1rem, 4vw, 4.5rem);
+    --bar-h: max(44px, calc(var(--v-space) * 2));
     font-size: 16px;
   }
   /* Root font-size steps with the breakpoints — DESIGN.md §3 */
@@ -106,6 +107,8 @@
     caret-color: var(--color-red-deep);
     scrollbar-color: var(--color-rule-ink) var(--color-ink);
     -webkit-text-size-adjust: 100%;
+    /* The extra half unit keeps a focus ring clear of the bar, not just its link. */
+    scroll-padding-top: calc(var(--bar-h) + var(--v-space) * 0.5);
   }
 
   body {
@@ -199,6 +202,66 @@
     }
   }
 
+  /* Site bar — the visualizer carries the same rules, minus the sticking. */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--color-ink);
+    border-bottom: 1px solid var(--color-rule-ink);
+  }
+  .bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--v-space);
+    min-height: var(--bar-h);
+  }
+  /* The links fill the bar, so the ring goes inside them or the viewport edge clips it. */
+  .bar-link,
+  .bar-row > .wordmark {
+    padding-inline: calc(var(--v-space) * 0.25);
+    margin-inline: calc(var(--v-space) * -0.25);
+    outline-offset: -2px;
+  }
+  .bar-row > .wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--bar-h);
+    margin-right: auto;
+  }
+  .bar-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--bar-h);
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+  .bar-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.4em;
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: var(--text-label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-paper);
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--color-red);
+    transition: text-shadow 150ms ease-out;
+  }
+  .wordmark:hover {
+    text-shadow: 4px 4px 0 var(--color-red);
+  }
+  @media (width <= 736px) {
+    .bar-row > .wordmark {
+      display: none;
+    }
+  }
+
   /* Bezel arc — the one governing geometry. Sections enter on the arc
      rather than stacking as rectangles. DESIGN.md §1 */
   .bezel {
@@ -271,36 +334,29 @@
   .link:hover {
     text-decoration-thickness: 3px;
   }
-  .ground-paper .link {
-    color: var(--color-ink);
-  }
 
-  /* Sub-site door — the loudest pressable thing on the page. */
+  /* Project door — the loudest pressable thing on the page. */
   .door {
-    display: block;
-    width: 100%;
-    text-align: left;
+    display: flex;
+    flex-direction: column;
     text-decoration: none;
     color: var(--color-ink);
     background: var(--color-paper);
+    border: 1px solid var(--color-ink);
     border-radius: var(--radius-control);
     padding: calc(var(--v-space) * 1.5);
-    box-shadow: var(--offset-1) var(--color-red);
+    box-shadow: var(--offset-1) var(--color-ink);
     transition:
       transform 150ms ease-out,
       box-shadow 150ms ease-out;
   }
   .door:hover {
     transform: translate(-3px, -3px);
-    box-shadow: var(--offset-2) var(--color-red);
+    box-shadow: var(--offset-2) var(--color-ink);
   }
   .door:active {
     transform: scale(0.96);
-    box-shadow: 0 0 0 var(--color-red);
-  }
-  .door:focus-visible {
-    outline: 2px solid var(--color-red-deep);
-    outline-offset: 2px;
+    box-shadow: 0 0 0 var(--color-ink);
   }
 
   .coin {
@@ -322,13 +378,13 @@
     opacity: 1;
   }
   html.loaded .enter {
-    animation: fade-up 2s ease-out both;
+    animation: fade-up 0.6s ease-out both;
   }
   html.loaded .enter-2 {
-    animation-delay: 0.25s;
+    animation-delay: 0.1s;
   }
   html.loaded .enter-3 {
-    animation-delay: 0.5s;
+    animation-delay: 0.2s;
   }
 
   @keyframes fade-up {
@@ -342,19 +398,9 @@
     }
   }
 
-  /* The attract loop: the live row is lit, the rest hold their place. */
-  .attract-row {
-    transition:
-      color 400ms ease-out,
-      border-color 400ms ease-out;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     html.loaded .enter {
       animation: none;
-    }
-    .attract-row {
-      transition: none;
     }
     *,
     *::before,
