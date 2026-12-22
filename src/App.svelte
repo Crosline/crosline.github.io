@@ -81,8 +81,9 @@
         <h2 class="head head-on-paper">Projects</h2>
       </div>
       <div class="doors">
-        {#each doors as door}
-          <a class="door" href={door.href}>
+        {#each doors as door, d}
+          <!-- Named by title and action: otherwise the pictures' alt text comes first. -->
+          <a class="door" href={door.href} aria-labelledby="door-{d} door-{d}-go">
             <span class="door-shots">
               {#each door.shots as shot}
                 <img
@@ -95,12 +96,12 @@
                 />
               {/each}
             </span>
-            <span class="door-top">
-              <span class="door-title">{door.title}</span>
+            <div class="door-top">
+              <h3 class="door-title" id="door-{d}">{door.title}</h3>
               <span class="label door-state">{door.state}</span>
-            </span>
+            </div>
             <span class="door-blurb">{door.blurb}</span>
-            <span class="door-go label">
+            <span class="door-go label" id="door-{d}-go">
               {door.go}
               <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 10h11" />

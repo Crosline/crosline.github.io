@@ -217,6 +217,13 @@
     gap: 0 var(--v-space);
     min-height: var(--bar-h);
   }
+  /* The links fill the bar, so the ring goes inside them or the viewport edge clips it. */
+  .bar-link,
+  .bar-row > .wordmark {
+    padding-inline: calc(var(--v-space) * 0.25);
+    margin-inline: calc(var(--v-space) * -0.25);
+    outline-offset: -2px;
+  }
   .bar-row > .wordmark {
     display: inline-flex;
     align-items: center;
@@ -326,9 +333,6 @@
   }
   .link:hover {
     text-decoration-thickness: 3px;
-  }
-  .ground-paper .link {
-    color: var(--color-ink);
   }
 
   /* Project door — the loudest pressable thing on the page. */
