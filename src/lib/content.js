@@ -72,7 +72,7 @@ export const doors = [
     href: '/algorithm-visualizer/',
     state: 'LIVE',
     blurb:
-      'Eight modules on one spine: pure step generators, a transport that plays them, a renderer that draws state. Pathfinding, wave function collapse, flow fields, boids — all steppable, scrubbable and tested headlessly.'
+      'Twelve modules on one spine: pure step generators, a transport that plays them, a renderer that draws state. Pathfinding, wave function collapse, flow fields, boids — all steppable, scrubbable and tested headlessly.'
   }
 ];
 
